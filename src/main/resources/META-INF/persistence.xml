@@ -1,0 +1,30 @@
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             version="2.2">
+    <persistence-unit name="GestionUnit">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>com.example.gestion_clinique_medical.Models.Utilisateur</class>
+        <class>com.example.gestion_clinique_medical.Models.Medecin</class>
+        <class>com.example.gestion_clinique_medical.Models.Patient</class>
+        <class>com.example.gestion_clinique_medical.Models.RendezVous</class>
+        <class>com.example.gestion_clinique_medical.Models.Consultation</class>
+        <class>com.example.gestion_clinique_medical.Models.Facture</class>
+        <properties>
+            <!-- Connexion MySQL -->
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/gestion_clinique_bd?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC&amp;connectTimeout=5000&amp;socketTimeout=5000"/>
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.password" value=""/>
+
+            <!-- Hibernate -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+
+            <!-- Optimisation démarrage rapide -->
+            <property name="hibernate.connection.pool_size" value="5"/>
+            <property name="hibernate.connection.autocommit" value="false"/>
+            <property name="hibernate.temp.use_jdbc_metadata_defaults" value="false"/>
+            <property name="hibernate.boot.allow_jdbc_metadata_access" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

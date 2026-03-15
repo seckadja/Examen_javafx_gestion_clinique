@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestion_clinique_medical.Controller.PatientController"
+            prefWidth="950" prefHeight="650"
+            style="-fx-background-color: #0f1117;">
+
+    <top>
+        <VBox style="-fx-background-color: #151b27; -fx-padding: 15 20 15 20;
+                   -fx-border-color: #1e2a3a; -fx-border-width: 0 0 1 0;">
+            <Label text="Gestion des Patients" textFill="WHITE">
+                <font><Font name="System Bold" size="18.0"/></font>
+            </Label>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="15.0" style="-fx-padding: 15 20 15 20; -fx-background-color: #0f1117;">
+
+
+            <VBox HBox.hgrow="ALWAYS" spacing="10.0">
+
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="champRecherche"
+                               promptText="Rechercher par nom, prenom ou telephone..."
+                               style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                 -fx-prompt-text-fill: #4a5568; -fx-padding: 8 12 8 12;
+                                 -fx-background-radius: 6; -fx-font-size: 12px;"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button text="Rechercher" onAction="#handleRechercher"
+                            style="-fx-background-color: #2b6cb0; -fx-text-fill: white;
+                              -fx-padding: 8 16 8 16; -fx-background-radius: 6;
+                              -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    <Button text="Actualiser" onAction="#handleAfficherTous"
+                            style="-fx-background-color: #2d3748; -fx-text-fill: #94a3b8;
+                              -fx-padding: 8 16 8 16; -fx-background-radius: 6;
+                              -fx-cursor: hand; -fx-font-size: 12px;"/>
+                </HBox>
+
+                <TableView fx:id="tablePatients" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #151b27;
+                              -fx-control-inner-background: #151b27;
+                              -fx-table-cell-border-color: #1e2a3a;">
+                    <columns>
+                        <TableColumn fx:id="colId"            text="ID"            prefWidth="50.0"/>
+                        <TableColumn fx:id="colNom"           text="Nom"           prefWidth="100.0"/>
+                        <TableColumn fx:id="colPrenom"        text="Prenom"        prefWidth="100.0"/>
+                        <TableColumn fx:id="colDateNaissance" text="Date Naiss."   prefWidth="100.0"/>
+                        <TableColumn fx:id="colTelephone"     text="Telephone"     prefWidth="100.0"/>
+                        <TableColumn fx:id="colSexe"          text="Sexe"          prefWidth="60.0"/>
+                        <TableColumn fx:id="colAdresse"       text="Adresse"       prefWidth="80.0"/>
+                        <TableColumn fx:id="colEmail"         text="Email"         prefWidth="80.0"/>
+                        <TableColumn fx:id="colGroupeSanguin" text="Groupe Sang."  prefWidth="90.0"/>
+                        <TableColumn fx:id="colAntecedents" prefWidth="150.0" text="Antécédents" />
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun patient enregistre"
+                               style="-fx-text-fill: #4a5568; -fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+
+                <Label fx:id="labelMessage" text="" style="-fx-font-size: 12px;"/>
+
+            </VBox>
+
+
+            <ScrollPane prefWidth="300.0" fitToWidth="true"
+                        style="-fx-background-color: #151b27; -fx-background: #151b27;
+                               -fx-border-color: transparent;"
+                        hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
+                <VBox spacing="10.0" prefWidth="280.0"
+                      style="-fx-background-color: #151b27; -fx-padding: 16;
+                             -fx-background-radius: 10;">
+
+                    <Label text="Informations du Patient" textFill="WHITE">
+                        <font><Font name="System Bold" size="13.0"/></font>
+                    </Label>
+                    <Separator style="-fx-background-color: #1e2a3a;"/>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Nom *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champNom" promptText="Nom du patient"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Prenom *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champPrenom" promptText="Prenom du patient"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Date de naissance *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <DatePicker fx:id="champDateNaissance"
+                                    style="-fx-background-color: #1e2a3a; -fx-text-fill: white;"
+                                    maxWidth="Infinity"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Sexe *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <ComboBox fx:id="champSexe" maxWidth="Infinity"
+                                  style="-fx-background-color: #1e2a3a; -fx-text-fill: white;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Telephone *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champTelephone" promptText="Ex: 77 123 45 67"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Email" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champEmail" promptText="email@exemple.com"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Adresse" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champAdresse" promptText="Adresse du patient"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Groupe sanguin" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champGroupeSanguin" promptText="Ex: A+, B-, O+"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Antecedents medicaux" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextArea fx:id="champAntecedents" promptText="Antecedents medicaux..."
+                                  prefHeight="70.0" wrapText="true"
+                                  style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                    -fx-prompt-text-fill: #4a5568; -fx-background-radius: 5;"/>
+                    </VBox>
+
+                    <Separator style="-fx-background-color: #1e2a3a;"/>
+
+
+                    <HBox spacing="8.0">
+                        <Button text="Ajouter" onAction="#handleAjouter"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #276749; -fx-text-fill: white;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                        <Button text="Modifier" onAction="#handleModifier"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #2b6cb0; -fx-text-fill: white;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    </HBox>
+                    <HBox spacing="8.0">
+                        <Button text="Supprimer" onAction="#handleSupprimer"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #9b2c2c; -fx-text-fill: white;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                        <Button text="Vider" onAction="#viderFormulaire"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #2d3748; -fx-text-fill: #94a3b8;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+
+        </HBox>
+    </center>
+
+</BorderPane>

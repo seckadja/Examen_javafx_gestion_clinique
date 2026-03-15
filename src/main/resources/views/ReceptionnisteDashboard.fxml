@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="712.0" prefWidth="1099.0" style="-fx-background-color: #0f1117;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestion_clinique_medical.Controller.ReceptionnisteDashboardController">
+
+    <left>
+        <VBox prefHeight="712.0" prefWidth="210.0" style="-fx-background-color: #151b27; -fx-border-color: #1e2a3a; -fx-border-width: 0 1 0 0;">
+
+            <VBox alignment="CENTER" spacing="6.0" style="-fx-background-color: #0d1321; -fx-padding: 25 15 20 15;">
+                <Label style="-fx-text-alignment: center;" text="Polyclinique de L'Amitie" textFill="WHITE" wrapText="true">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                </Label>
+                <Label text="Espace Réception" textFill="#63b3ed">
+                    <font><Font size="10.0" /></font>
+                </Label>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #111827; -fx-border-color: #1e2a3a; -fx-padding: 15 10 15 10; -fx-border-width: 1 0 1 0;">
+                <Label fx:id="labelNomUtilisateur" text="Réceptionniste" textFill="#e2e8f0">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Label>
+                <Label style="-fx-background-color: #285e61; -fx-padding: 3 12 3 12; -fx-background-radius: 10;" text="RECEPTION" textFill="#9ae6b4">
+                    <font><Font name="System Bold" size="10.0" /></font>
+                </Label>
+            </VBox>
+
+            <VBox spacing="3.0" style="-fx-padding: 14 8 14 8;" VBox.vgrow="ALWAYS">
+                <Label style="-fx-padding: 6 0 8 8;" text="MENU PRINCIPAL" textFill="#4a5568">
+                    <font><Font name="System Bold" size="9.0" /></font>
+                </Label>
+
+                <Button fx:id="btnDashboard" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #1e3a5f; -fx-alignment: CENTER-LEFT; -fx-padding: 10 15 10 15; -fx-background-radius: 7; -fx-font-weight: bold;" text="Tableau de bord" textFill="#63b3ed">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+
+                <Button fx:id="btnRendezVous" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ouvrirRendezVous" prefHeight="38.0" style="-fx-background-color: transparent; -fx-alignment: CENTER-LEFT; -fx-padding: 10 15 10 15;" text="Rendez-vous" textFill="#94a3b8">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+
+                <Button fx:id="btnPatients" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ouvrirPatients" prefHeight="38.0" style="-fx-background-color: transparent; -fx-alignment: CENTER-LEFT; -fx-padding: 10 15 10 15;" text="Patients" textFill="#94a3b8">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+
+                <Button fx:id="btnFactures" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ouvrirFactures" prefHeight="38.0" style="-fx-background-color: transparent; -fx-alignment: CENTER-LEFT; -fx-padding: 10 15 10 15;" text="Facturation" textFill="#94a3b8">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+            </VBox>
+
+            <VBox style="-fx-padding: 8 8 12 8;">
+                <Separator style="-fx-background-color: #1e2a3a;" />
+                <Button onAction="#seDeconnecter" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #2d1515; -fx-alignment: CENTER-LEFT; -fx-background-radius: 7; -fx-padding: 10 15 10 15;" text="Deconnexion" textFill="#fc8181">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox style="-fx-background-color: #0f1117;">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #151b27; -fx-padding: 14 20 14 20; -fx-border-color: #1e2a3a; -fx-border-width: 0 0 1 0;">
+                <Label text="Accueil Réception" textFill="WHITE">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <HBox HBox.hgrow="ALWAYS" />
+                <Label fx:id="labelDateHeure" text="--/--/---- --:--:--" textFill="#63b3ed" />
+            </HBox>
+
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                <VBox spacing="20.0" style="-fx-padding: 25; -fx-background-color: #0f1117;">
+
+                    <HBox spacing="15.0">
+                        <VBox spacing="8.0" style="-fx-background-color: #1a4731; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                            <Label text="RDV DU JOUR" textFill="#9ae6b4"><font><Font name="System Bold" size="10.0" /></font></Label>
+                            <Label fx:id="statRdvAujourdhui" text="0" textFill="WHITE"><font><Font name="System Bold" size="28.0" /></font></Label>
+                        </VBox>
+
+                        <VBox spacing="8.0" style="-fx-background-color: #1a3a5c; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                            <Label text="PATIENTS ARRIVÉS" textFill="#90cdf4"><font><Font name="System Bold" size="10.0" /></font></Label>
+                            <Label fx:id="statPatientsArrives" text="0" textFill="WHITE"><font><Font name="System Bold" size="28.0" /></font></Label>
+                        </VBox>
+
+                        <VBox spacing="8.0" style="-fx-background-color: #5c2626; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                            <Label text="FACTURES À RÉGLER" textFill="#feb2b2"><font><Font name="System Bold" size="10.0" /></font></Label>
+                            <Label fx:id="statFacturesAttente" text="0" textFill="WHITE"><font><Font name="System Bold" size="28.0" /></font></Label>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="10.0" style="-fx-background-color: #151b27; -fx-padding: 16; -fx-background-radius: 10;" VBox.vgrow="ALWAYS">
+                        <Label text="Prochains rendez-vous de la journée" textFill="WHITE">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                        </Label>
+                        <TableView fx:id="tableRdv" prefHeight="400.0" style="-fx-background-color: #0f1117; -fx-control-inner-background: #0f1117; -fx-table-cell-border-color: #1e2a3a;">
+                            <columns>
+                                <TableColumn fx:id="colHeure" prefWidth="80.0" text="Heure" />
+                                <TableColumn fx:id="colPatient" prefWidth="200.0" text="Patient" />
+                                <TableColumn fx:id="colMedecin" prefWidth="200.0" text="Médecin" />
+                                <TableColumn fx:id="colStatut" prefWidth="120.0" text="Statut" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

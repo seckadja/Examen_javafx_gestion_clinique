@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.gestion_clinique_medical.Controller.LoginController"
+      alignment="CENTER"
+      spacing="15"
+      style="-fx-background-color: #f0f4f8;"
+      prefWidth="420" prefHeight="480">
+
+    <padding>
+        <Insets top="50" right="70" bottom="50" left="70"/>
+    </padding>
+
+
+    <Label text="PolyClinique de l'Amitié"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="Connectez-vous à votre espace"
+           style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+
+    <Separator style="-fx-padding: 5 0 5 0;"/>
+
+
+    <VBox spacing="4">
+        <Label text="Nom d'utilisateur" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+        <TextField fx:id="usernameField"
+                   promptText="Entrez votre identifiant"
+                   style="-fx-pref-height: 38px; -fx-font-size: 13px;"/>
+    </VBox>
+
+
+    <VBox spacing="4">
+        <Label text="Mot de passe" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+        <PasswordField fx:id="passwordField"
+                       promptText="Entrez votre mot de passe"
+                       style="-fx-pref-height: 38px; -fx-font-size: 13px;"/>
+    </VBox>
+
+
+    <Label fx:id="messageErreur"
+           text=""
+           style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;"/>
+
+
+    <Button text="Se connecter"
+            onAction="#seConnecter"
+            defaultButton="true"
+            style="-fx-background-color: #2980b9; -fx-text-fill: white;
+                   -fx-font-size: 14px; -fx-font-weight: bold;
+                   -fx-pref-width: 200px; -fx-pref-height: 42px;
+                   -fx-cursor: hand; -fx-background-radius: 6;"/>
+
+</VBox>
+

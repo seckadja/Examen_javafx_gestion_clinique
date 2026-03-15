@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestion_clinique_medical.Controller.RendezVousController"
+            prefWidth="1000" prefHeight="650"
+            style="-fx-background-color: #0f1117;">
+
+    <top>
+        <VBox style="-fx-background-color: #151b27; -fx-padding: 15 20 15 20;
+                   -fx-border-color: #1e2a3a; -fx-border-width: 0 0 1 0;">
+            <Label text="Gestion des Rendez-vous" textFill="WHITE">
+                <font><Font name="System Bold" size="18.0"/></font>
+            </Label>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="15.0" style="-fx-padding: 15 20 15 20; -fx-background-color: #0f1117;">
+
+
+            <VBox HBox.hgrow="ALWAYS" spacing="10.0">
+
+
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <Button text="Rendez-vous du jour" onAction="#handleAfficherDuJour"
+                            style="-fx-background-color: #276749; -fx-text-fill: white;
+                              -fx-padding: 8 14 8 14; -fx-background-radius: 6;
+                              -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    <ComboBox fx:id="filtreParMedecin" promptText="Filtrer par médecin..."
+                              style="-fx-background-color: #1e2a3a; -fx-text-fill: white;"
+                              prefWidth="200"/>
+
+                    <Button text="Filtrer" onAction="#handleFiltrerParMedecin"
+                            style="-fx-background-color: #2b6cb0; -fx-text-fill: white;
+                              -fx-padding: 8 14 8 14; -fx-background-radius: 6;
+                              -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    <Button text="Tous" onAction="#handleAfficherTous"
+                            style="-fx-background-color: #2d3748; -fx-text-fill: #94a3b8;
+                              -fx-padding: 8 14 8 14; -fx-background-radius: 6;
+                              -fx-cursor: hand; -fx-font-size: 12px;"/>
+                </HBox>
+
+                <TableView fx:id="tableRendezVous" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #151b27;
+                              -fx-control-inner-background: #151b27;
+                              -fx-table-cell-border-color: #1e2a3a;">
+                    <columns>
+                        <TableColumn fx:id="colId"      text="ID"       prefWidth="45.0"/>
+                        <TableColumn fx:id="colPatient" text="Patient"  prefWidth="140.0"/>
+                        <TableColumn fx:id="colMedecin" text="Médecin"  prefWidth="140.0"/>
+                        <TableColumn fx:id="colDate"    text="Date"     prefWidth="100.0"/>
+                        <TableColumn fx:id="colHeure"   text="Heure"    prefWidth="70.0"/>
+                        <TableColumn fx:id="colMotif"   text="Motif"    prefWidth="130.0"/>
+                        <TableColumn fx:id="colStatut"  text="Statut"   prefWidth="100.0"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun rendez-vous enregistré"
+                               style="-fx-text-fill: #4a5568; -fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+
+                <Label fx:id="labelMessage" text="" style="-fx-font-size: 12px;"/>
+
+            </VBox>
+
+
+            <ScrollPane prefWidth="290.0" fitToWidth="true"
+                        style="-fx-background-color: #151b27; -fx-background: #151b27;
+                               -fx-border-color: transparent;"
+                        hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
+                <VBox spacing="10.0" prefWidth="270.0"
+                      style="-fx-background-color: #151b27; -fx-padding: 16;
+                             -fx-background-radius: 10;">
+
+                    <Label text="Informations du Rendez-vous" textFill="WHITE">
+                        <font><Font name="System Bold" size="13.0"/></font>
+                    </Label>
+                    <Separator style="-fx-background-color: #1e2a3a;"/>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Patient *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <ComboBox fx:id="champPatient" maxWidth="Infinity"
+                                  promptText="Sélectionner un patient"
+                                  style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                      -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Médecin *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <ComboBox fx:id="champMedecin" maxWidth="Infinity"
+                                  promptText="Sélectionner un médecin"
+                                  style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                       -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Date *" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <DatePicker fx:id="champDate"
+                                    style="-fx-background-color: #1e2a3a;"
+                                    maxWidth="Infinity"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Heure * (HH:mm)" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champHeure" promptText="Ex: 09:30"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Motif" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <TextField fx:id="champMotif" promptText="Motif de la consultation"
+                                   style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                     -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="4.0">
+                        <Label text="Statut" textFill="#94a3b8"><font><Font size="11.0"/></font></Label>
+                        <ComboBox fx:id="champStatut" maxWidth="Infinity"
+                                  style="-fx-background-color: #1e2a3a; -fx-text-fill: white;
+                                                    -fx-prompt-text-fill: #4a5568; -fx-padding: 7 10 7 10;
+                                     -fx-background-radius: 5;"/>
+                    </VBox>
+
+                    <Separator style="-fx-background-color: #1e2a3a;"/>
+
+
+                    <HBox spacing="8.0">
+                        <Button text="Planifier" onAction="#handlePlanifier"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #276749; -fx-text-fill: white;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                        <Button text="Modifier" onAction="#handleModifier"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #2b6cb0; -fx-text-fill: white;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    </HBox>
+                    <HBox spacing="8.0">
+                        <Button text="Annuler RDV" onAction="#handleAnnuler"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #9b2c2c; -fx-text-fill: white;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                        <Button text="Vider" onAction="#viderFormulaire"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #2d3748; -fx-text-fill: #94a3b8;
+                                  -fx-padding: 9 0 9 0; -fx-background-radius: 6;
+                                  -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+
+        </HBox>
+    </center>
+
+</BorderPane>
